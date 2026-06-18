@@ -1,0 +1,37 @@
+{% extends 'user/userbase.html' %}
+{% block title %}User Profile - MySite{% endblock %}
+
+{% block content %}
+<div class="col-lg-7 col-xl-6 mx-auto p-0">
+  <div class="glass p-4 p-md-5 rounded shadow-lg">
+    <h3 class="fw-bold mb-4 text-body-emphasis">Upload Lung Image</h3>
+
+    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="image" class="form-label">Select image</label>
+        <input id="image" type="file" name="image" accept="image/*" class="form-control" required>
+        <div class="form-text">Accepted: common image formats (PNG, JPG, etc.).</div>
+        <div class="invalid-feedback">Please choose an image file.</div>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary rounded-pill py-2">
+          <i class="fas fa-microscope me-1"></i> Predict
+        </button>
+      </div>
+    </form>
+
+    {% if result %}
+      <hr class="my-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3 text-body-emphasis">Prediction Results</h5>
+          <p class="mb-1"><span class="fw-semibold">Class:</span> {{ result.class }}</p>
+          <p class="mb-0"><span class="fw-semibold">Confidence:</span> {{ result.confidence }}</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
