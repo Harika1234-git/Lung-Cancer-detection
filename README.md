@@ -1,4 +1,4 @@
-# 🫁 Lung Cancer Detection using Hybrid Deep Learning
+# 🫁Hybrid Deep Learning Framework for Automated Lung Cancer Diagnosis
 
 An AI-powered web application that assists in the early detection of lung cancer by analyzing CT scan and Chest X-ray images using a Hybrid Deep Learning framework. The system combines **InceptionV3** and **Vision Transformer (ViT)** to classify medical images into **Normal**, **Benign**, or **Malignant** with real-time predictions and confidence scores.
 
